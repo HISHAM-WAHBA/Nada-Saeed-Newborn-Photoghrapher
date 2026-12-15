@@ -45,7 +45,7 @@ function buildHeader() {
   <header class="site-header">
     <div class="header-inner container">
       <a href="index.html" class="brand" aria-label="Nada Saeed Photography">
-        <img src="assets/img/logo-transparent.png" alt="Nada Saeed Photography logo">
+        <img src="assets/img/logo-peach.png" alt="Nada Saeed Photography logo">
       </a>
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">${links}</nav>
       <div class="header-actions">
@@ -66,7 +66,7 @@ function buildFooter() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/img/logo-transparent.png" alt="Nada Saeed Photography logo">
+          <img src="assets/img/logo-peach.png" alt="Nada Saeed Photography logo">
           <p data-i18n="footer.tagline">Kids &amp; family photography in Cairo - soft light, big giggles, memories that stay.</p>
           <div class="socials">
             <a href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="Instagram">
@@ -216,28 +216,95 @@ function initGallery() {
   });
 }
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox (with prev/next, counter, swipe) ---------- */
 function initLightbox() {
-  const lb = document.getElementById('lightbox');
-  if (!lb) return;
-  const lbImg = lb.querySelector('img');
-  const closeBtn = lb.querySelector('.lb-close');
+  const items = [...document.querySelectorAll('.g-item')];
+  if (!items.length) return;
 
-  document.querySelectorAll('.g-item').forEach((item) => {
+  const lb = document.createElement('div');
+  lb.id = 'lightbox';
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Photo viewer');
+  lb.innerHTML = `
+    <button class="lb-close" type="button" aria-label="Close">✕</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <img src="" alt="">
+    <button class="lb-next" type="button" aria-label="Next photo">›</button>
+    <div class="lb-counter" aria-hidden="true"></div>
+    <div class="lb-caption"></div>`;
+  document.body.appendChild(lb);
+
+  const lbImg = lb.querySelector('img');
+  const counter = lb.querySelector('.lb-counter');
+  const caption = lb.querySelector('.lb-caption');
+  const closeBtn = lb.querySelector('.lb-close');
+  let list = [];
+  let current = 0;
+  let lastFocus = null;
+
+  const visible = () => items.filter((it) => !it.hidden && it.querySelector('img'));
+
+  function show(i) {
+    if (!list.length) return;
+    current = (i + list.length) % list.length;
+    const item = list[current];
     const img = item.querySelector('img');
-    if (!img) return;
-    item.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add('open');
-      closeBtn.focus();
+    const cap = item.querySelector('figcaption');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    counter.textContent = `${current + 1} / ${list.length}`;
+    caption.textContent = cap ? cap.textContent : '';
+  }
+
+  function open(item) {
+    list = visible();
+    const idx = list.indexOf(item);
+    if (idx === -1) return;
+    lastFocus = item;
+    show(idx);
+    lb.classList.add('open');
+    if (window.__lenis) window.__lenis.stop(); else document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    lbImg.src = '';
+    if (window.__lenis) window.__lenis.start(); else document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  items.forEach((item) => {
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'button');
+    item.addEventListener('click', () => open(item));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
     });
   });
 
-  const close = () => { lb.classList.remove('open'); lbImg.src = ''; };
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(current - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(current + 1));
   closeBtn.addEventListener('click', close);
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(current + 1);
+    else if (e.key === 'ArrowLeft') show(current - 1);
+  });
+
+  /* swipe on touch screens */
+  let startX = null;
+  lb.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(dx < 0 ? current + 1 : current - 1);
+    startX = null;
+  }, { passive: true });
 }
 
 /* ---------- Nav / burger ---------- */
@@ -353,6 +420,7 @@ function initSmoothScroll() {
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);
+  window.__lenis = lenis;
 
   /* in-page anchor links (skip link, #main ...) go through Lenis too */
   document.addEventListener('click', (e) => {
