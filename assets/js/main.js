@@ -50,7 +50,6 @@ function buildHeader() {
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">${links}</nav>
       <div class="header-actions">
         <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
-        <a class="btn btn-wa btn-sm header-wa" data-wa href="#" target="_blank" rel="noopener" data-i18n="common.bookShort">Book</a>
         <button id="navToggle" class="nav-burger" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -403,6 +402,27 @@ function initMobileNav() {
   sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 }
 
+/* ---------- Marquee: keep each group at least as wide as the viewport ----------
+   Both halves of the track must be wider than the screen, otherwise the
+   animation's end state would show an empty strip. */
+function initMarquee() {
+  const marquee = document.querySelector('.marquee');
+  if (!marquee) return;
+  const groups = marquee.querySelectorAll('.marquee-group');
+  const available = marquee.clientWidth;
+  if (!available) return;
+
+  groups.forEach((group) => {
+    const base = [...group.children];
+    if (!base.length) return;
+    let guard = 0;
+    while (group.scrollWidth < available * 1.2 && guard < 12) {
+      base.forEach((child) => group.appendChild(child.cloneNode(true)));
+      guard++;
+    }
+  });
+}
+
 /* ---------- Smooth scroll (Lenis) ---------- */
 function initSmoothScroll() {
   if (!window.Lenis) return;
@@ -444,6 +464,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMount = document.createElement('div');
   mobileMount.innerHTML = buildMobileNav();
   document.body.appendChild(mobileMount);
+
+  initMarquee();
 
   applyLang(detectLang());
 

@@ -322,6 +322,7 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
 
 /* doodles */
 .doodle { position: absolute; pointer-events: none; color: var(--cashmere-3); }
+.hero-star { top: 12%; inset-inline-end: 46%; }
 .doodle.mustard { color: var(--mustard); }
 .doodle.teal { color: var(--teal); }
 .spin-slow { animation: spin 26s linear infinite; }
@@ -329,7 +330,7 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
 
 /* ---------- Marquee ribbon ---------- */
 .marquee {
-  background: var(--peach);
+  background: var(--peach-2);
   border-block: 1.5px dashed var(--peach-deep);
   overflow: hidden;
   padding-block: 0.7rem;
@@ -340,12 +341,17 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
   width: max-content;
   animation: marquee 30s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+/* pause only while hovering with a real pointer - on touch screens a tap
+   would leave the marquee stuck in the paused state */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
 .marquee-group {
   display: flex;
   align-items: center;
   gap: 2.5rem;
   padding-inline-end: 2.5rem;
+  flex: none;
 }
 .marquee-group span {
   font-family: var(--font-head-ar);
@@ -813,6 +819,7 @@ details.faq-item .faq-a { color: var(--ink-soft); padding-bottom: 1.2rem; margin
 @media (max-width: 880px) {
   body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   .wa-float { display: none; }
+  .hero-star { top: 4px; inset-inline-end: 10px; width: 24px; height: 24px; opacity: 0.85; }
 
   .mobile-nav {
     position: fixed;
@@ -950,13 +957,13 @@ details.faq-item .faq-a { color: var(--ink-soft); padding-bottom: 1.2rem; margin
   :root { --header-h: 64px; }
   .main-nav { display: none; }
   .nav-burger { display: none; }
+  .header-actions { margin-inline-start: auto; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-art { min-height: 380px; max-width: 480px; margin-inline: auto; width: 100%; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
-  .header-wa { display: none; }
 }
 
 @media (max-width: 600px) {
