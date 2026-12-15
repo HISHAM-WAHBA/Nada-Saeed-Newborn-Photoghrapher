@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langToggle.addEventListener('click', () => applyLang(currentLang === 'ar' ? 'en' : 'ar'));
   }
 
-  initPWA();
+  /* initPWA(); - PWA disabled temporarily, re-enable when wanted */
   initMobileNav();
   initGallery();
   initLightbox();
