@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Book a session · Nada Saeed Photography</title>
+  <meta name="description" content="Book your kids photography session with Nada Saeed - everything happens quickly and easily on WhatsApp.">
+  <meta name="theme-color" content="#FAF5EC">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-head center">
+          <span class="sticker" data-i18n="booking.kicker">Let's do this</span>
+          <h1 data-i18n="booking.title">Book your session</h1>
+          <p data-i18n="booking.sub">Fill in the little form and it will open WhatsApp with your message ready to send - quick and easy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="grid grid-2" style="align-items: start; gap: clamp(2rem, 5vw, 3.5rem);">
+          <div class="card form-card reveal">
+            <h2 style="font-size: 1.5rem;" data-i18n="booking.formTitle">Tell me about your shoot</h2>
+            <form id="bookingForm">
+              <div class="field-row">
+                <div class="field">
+                  <label for="bkName" data-i18n="booking.name">Your name</label>
+                  <input id="bkName" name="name" type="text" placeholder="Mum / Dad / whoever is booking" data-i18n-placeholder="booking.namePh" required>
+                </div>
+                <div class="field">
+                  <label for="bkPhone" data-i18n="booking.phone">Phone number</label>
+                  <input id="bkPhone" name="phone" type="tel" placeholder="01xxxxxxxxx" data-i18n-placeholder="booking.phonePh">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="bkType" data-i18n="booking.type">Session type</label>
+                  <select id="bkType" name="type">
+                    <option data-i18n="word.newborn">Newborn</option>
+                    <option data-i18n="word.cakeSmash">Cake smash</option>
+                    <option data-i18n="word.birthdays">Birthdays</option>
+                    <option data-i18n="word.family">Family</option>
+                    <option data-i18n="word.maternity">Maternity</option>
+                    <option data-i18n="word.outdoor">Outdoor</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bkDate" data-i18n="booking.date">Preferred date</label>
+                  <input id="bkDate" name="date" type="date">
+                </div>
+              </div>
+              <div class="field">
+                <label for="bkNotes" data-i18n="booking.notes">Anything else?</label>
+                <textarea id="bkNotes" name="notes" placeholder="Age of your little one, theme ideas, twins, nerves..." data-i18n-placeholder="booking.notesPh"></textarea>
+              </div>
+              <button class="btn btn-wa" type="submit" style="width: 100%;">
+                <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.17L2 22l4.95-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.99 1-2.98-.2-.31a8.13 8.13 0 1 1 6.7 3.61Z"/></svg>
+                <span data-i18n="booking.send">Send via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="reveal">
+            <div class="card" style="margin-bottom: 1.4rem;">
+              <h3 data-i18n="booking.chatTitle">Prefer to just chat?</h3>
+              <p style="color: var(--ink-soft); font-size: 0.95rem;" data-i18n="booking.chatDesc">No forms needed - message me directly and we'll figure it out together.</p>
+              <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">
+                <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.17L2 22l4.95-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.99 1-2.98-.2-.31a8.13 8.13 0 1 1 6.7 3.61Z"/></svg>
+                <span data-i18n="common.chatWhatsApp">Chat on WhatsApp</span>
+              </a>
+            </div>
+            <div class="card">
+              <h3 data-i18n="booking.whatNext">What happens next?</h3>
+              <ul style="color: var(--ink-soft); font-size: 0.95rem; display: grid; gap: 0.5rem;">
+                <li data-i18n="booking.next1">I check the date and confirm availability</li>
+                <li data-i18n="booking.next2">We agree on the package and pay a small deposit</li>
+                <li data-i18n="booking.next3">We plan the mood, outfits and setups</li>
+                <li data-i18n="booking.next4">You show up, we play, photos happen</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/lenis.min.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
