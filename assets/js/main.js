@@ -315,6 +315,16 @@ function initLightbox() {
   }, { passive: true });
 }
 
+/* ---------- Hero polaroids: click to bring one to the front ---------- */
+function initPolaroids() {
+  document.querySelectorAll('.hero-art .polaroid').forEach((card) => {
+    card.addEventListener('click', () => {
+      card.closest('.hero-art').querySelectorAll('.polaroid').forEach((c) => c.classList.remove('is-front'));
+      card.classList.add('is-front');
+    });
+  });
+}
+
 /* ---------- PWA ---------- */
 function initPWA() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
@@ -475,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* initPWA(); - PWA disabled temporarily, re-enable when wanted */
+  initPolaroids();
   initMobileNav();
   initGallery();
   initLightbox();

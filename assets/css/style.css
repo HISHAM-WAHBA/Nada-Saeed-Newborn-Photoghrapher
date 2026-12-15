@@ -313,9 +313,14 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
 .polaroid.p1 { inset-inline-start: 4%; top: 6%; transform: rotate(-6deg); z-index: 2; }
 .polaroid.p2 { inset-inline-end: 2%; top: 0; transform: rotate(5deg); }
 .polaroid.p3 { inset-inline-start: 26%; bottom: 0; transform: rotate(2.5deg); z-index: 3; }
-.hero-art:hover .polaroid.p1 { transform: rotate(-8deg) translateY(-4px); }
-.hero-art:hover .polaroid.p2 { transform: rotate(7deg) translateY(-4px); }
-.hero-art:hover .polaroid.p3 { transform: rotate(4deg) translateY(-4px); }
+
+/* clicking a polaroid brings it to the front */
+.hero-art .polaroid { cursor: pointer; }
+.hero-art .polaroid.is-front {
+  z-index: 10;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 22px 50px rgba(74, 58, 44, 0.22);
+}
 
 /* doodles */
 .doodle { position: absolute; pointer-events: none; color: var(--cashmere-3); }
