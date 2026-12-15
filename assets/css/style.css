@@ -3,8 +3,6 @@
    Classic + Modern + Cheerful  ·  Cream & Cashmere palette
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
-
 /* ---------- Tokens ---------- */
 :root {
   /* palette */
@@ -242,29 +240,6 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
   transition: background 0.15s ease;
 }
 .lang-toggle:hover { background: var(--cream-2); }
-
-.nav-burger {
-  display: none;
-  width: 40px;
-  height: 36px;
-  border: 1.5px solid var(--cashmere-3);
-  border-radius: 10px;
-  background: var(--paper);
-  cursor: pointer;
-  padding: 6px 8px;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.nav-burger span {
-  display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ink);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.nav-burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
-.nav-burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); overflow: clip; }
@@ -736,7 +711,7 @@ details.faq-item .faq-a { color: var(--ink-soft); padding-bottom: 1.2rem; margin
   padding: 2rem;
 }
 .lightbox.open { display: grid; }
-.lightbox img { max-width: min(900px, 100%); max-height: 82vh; border-radius: 10px; user-select: none; }
+.lightbox img { max-width: min(900px, 100%); max-height: 82vh; border-radius: 10px; user-select: none; transition: opacity 0.18s ease; }
 .lightbox .lb-close {
   position: absolute;
   top: 18px;
@@ -956,7 +931,6 @@ details.faq-item .faq-a { color: var(--ink-soft); padding-bottom: 1.2rem; margin
 @media (max-width: 880px) {
   :root { --header-h: 64px; }
   .main-nav { display: none; }
-  .nav-burger { display: none; }
   .header-actions { margin-inline-start: auto; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-art { min-height: 380px; max-width: 480px; margin-inline: auto; width: 100%; }

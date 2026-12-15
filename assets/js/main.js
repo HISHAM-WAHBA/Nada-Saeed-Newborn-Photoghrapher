@@ -50,9 +50,6 @@ function buildHeader() {
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">${links}</nav>
       <div class="header-actions">
         <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
-        <button id="navToggle" class="nav-burger" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
   </header>`;
@@ -245,16 +242,28 @@ function initLightbox() {
 
   const visible = () => items.filter((it) => !it.hidden && it.querySelector('img'));
 
+  function preload(i) {
+    if (!list.length) return;
+    const it = list[(i + list.length) % list.length];
+    const im = it && it.querySelector('img');
+    if (im) { const p = new Image(); p.src = im.src; }
+  }
+
   function show(i) {
     if (!list.length) return;
     current = (i + list.length) % list.length;
     const item = list[current];
     const img = item.querySelector('img');
     const cap = item.querySelector('figcaption');
+    lbImg.style.opacity = '0';
+    lbImg.onload = () => { lbImg.style.opacity = '1'; };
     lbImg.src = img.src;
     lbImg.alt = img.alt;
+    if (lbImg.complete) lbImg.style.opacity = '1';
     counter.textContent = `${current + 1} / ${list.length}`;
     caption.textContent = cap ? cap.textContent : '';
+    preload(current + 1);
+    preload(current - 1);
   }
 
   function open(item) {
@@ -306,20 +315,11 @@ function initLightbox() {
   }, { passive: true });
 }
 
-/* ---------- Nav / burger ---------- */
-function initNav() {
-  const burger = document.getElementById('navToggle');
-  const nav = document.getElementById('mainNav');
-  if (!burger || !nav) return;
-  burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
-  });
-  nav.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    });
+/* ---------- PWA ---------- */
+function initPWA() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
 
@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langToggle.addEventListener('click', () => applyLang(currentLang === 'ar' ? 'en' : 'ar'));
   }
 
-  initNav();
+  initPWA();
   initMobileNav();
   initGallery();
   initLightbox();
