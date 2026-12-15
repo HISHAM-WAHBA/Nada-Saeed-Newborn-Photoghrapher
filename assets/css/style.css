@@ -363,6 +363,9 @@ html[dir='rtl'] .kicker { letter-spacing: 0; }
 html[lang='en'] .marquee-group span { font-family: var(--font-head-en); font-style: italic; }
 .marquee-group span::after { content: '✿'; color: var(--mustard); font-style: normal; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rtl { to { transform: translateX(50%); } }
+/* in RTL the duplicate group sits to the LEFT, so the track must slide right */
+html[dir='rtl'] .marquee-track { animation-name: marquee-rtl; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation-duration: 90s; }
   .spin-slow { animation: none; }
